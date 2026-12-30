@@ -1,0 +1,29 @@
+import java.util.*;
+class Main {
+    public static void main(String[] args)throws add_excep {
+        Scanner sc = new Scanner(System.in);
+        int m1=sc.nextInt();
+        int m2=sc.nextInt();
+        int m3=sc.nextInt();
+        if(m1>100||m2>100||m3>100){
+            throw new add_excep();
+        }
+        else{
+            System.out.println("valid mark");
+        }
+    }
+}
+class add_excep extends Exception{
+    public add_excep(){
+        System.out.println("invalid mark");
+    }
+}
+o/p
+101
+102
+3
+invalid mark
+ERROR!
+Exception in thread "main" add_excep
+	at Main.main(Main.java:9)
+

@@ -1,0 +1,159 @@
+The Employee Transportation Allowance System
+Concepts: Single inheritance, extends keyword, super keyword and inherited methods.
+
+Problem Statement
+A multinational organization managed by Mr. Alexander maintains a digital record of its employees containing their identification numbers, names and basic salaries.
+
+The organization recently introduces a transportation allowance for employees who travel long distances to reach their workplace. The human resources manager, Harini, decides to extend the existing employee management system instead of developing an entirely new system.
+
+Employees travelling up to 10 kilometres receive an allowance equal to 5% of their basic salary. Employees travelling more than 10 kilometres but not exceeding 30 kilometres receive 10%, while employees travelling more than 30 kilometres receive 15%.
+
+The extended employee record must reuse the existing employee information and include the travelling distance and transportation allowance calculation.
+
+Write a Java program to calculate the final salary of an employee using inheritance.
+
+Class and Method Requirements
+Parent class: Employee
+
+Instance variables:
+
+int employeeId
+
+String employeeName
+
+double basicSalary
+
+Constructor:
+
+- Employee(int id, String name, double salary)
+
+Method:
+
+- void displayEmployee()
+
+Child class: TransportEmployee extends Employee
+
+Instance variable:
+
+- int distance
+
+Constructor:
+
+- TransportEmployee(int id, String name, double salary, int distance)
+
+Methods:
+
+double calculateAllowance()
+
+double calculateFinalSalary()
+
+void displaySalaryDetails()
+
+Use the super keyword to invoke the parent class constructor.
+
+Employee
+
+employeeId, employeeName
+
+basicSalary
+
+displayEmployee()
+
+extends
+
+TransportEmployee
+
+distance
+
+calculateAllowance()
+
+calculateFinalSalary()
+
+displaySalaryDetails()
+
+Input Format
+The first line contains the employee ID.
+
+The second line contains the employee name.
+
+The third line contains the basic salary.
+
+The fourth line contains the travelling distance in kilometres.
+
+Output Format
+The first line contains the employee ID and name.
+
+The second line contains the transportation allowance.
+
+The third line contains the final salary.
+
+Display monetary values rounded to two decimal places.
+
+Sample Input 1:
+
+101
+Arjun
+20000
+import java.util.Scanner;
+class Employee {
+    int employeeId;
+    String employeeName;
+    double basicSalary;
+ Employee(int id, String name, double salary) {
+        employeeId = id;
+        employeeName = name;
+        basicSalary = salary;
+    }
+void displayEmployee() {
+        System.out.println(employeeId + " " + employeeName);
+    }
+}
+class TransportEmployee extends Employee {
+    int distance;
+    TransportEmployee(int id, String name,
+                      double salary, int distance) {
+super(id, name, salary);
+        this.distance = distance;
+    }
+double calculateAllowance() {
+        if (distance <= 10) {
+            return basicSalary * 0.05;
+        } 
+        else if (distance <= 30) {
+            return basicSalary * 0.10;
+        } 
+        else {
+            return basicSalary * 0.15;
+        }
+    }
+ double calculateFinalSalary() {
+        return basicSalary + calculateAllowance();
+    }
+void displaySalaryDetails() {
+        displayEmployee();
+ System.out.printf("%.2f%n", calculateAllowance());
+System.out.printf("%.2f%n", calculateFinalSalary());
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+ Scanner sc = new Scanner(System.in);
+int id = sc.nextInt();
+ sc.nextLine();
+ String name = sc.nextLine();
+ double salary = sc.nextDouble();
+int distance = sc.nextInt();
+ TransportEmployee obj =
+            new TransportEmployee(id, name, salary, distance);
+ obj.displaySalaryDetails();
+ sc.close();
+    }
+}
+o/p
+102
+sudalai
+30000
+8
+102 sudalai
+1500.00
+31500.00
